@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exploration de l'Intelligence Artificielle et du Machine Learning">
+    <title>AI & ML Explorer | L'Avenir de l'Intelligence Artificielle</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Externe -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- CSS Interne -->
+    <style>
+        /* Animations personnalisées */
+        @keyframes glowPulse {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(0, 247, 255, 0.4),
+                           0 0 40px rgba(0, 247, 255, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(0, 247, 255, 0.6),
+                           0 0 60px rgba(0, 247, 255, 0.3);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Style spécifique pour le QR Code */
+        .qr-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(10, 10, 30, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #00f7ff;
+            animation: glowPulse 3s infinite;
+            transition: transform 0.3s ease;
+        }
+        
+        .qr-container:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- QR Code positionné avec CSS Position -->
+    <div class="qr-container">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://github.com/basma-khatmi/ai-ml-explorer" 
+             alt="QR Code vers GitHub" 
+             class="qr-code">
+        <p style="color: #00f7ff; text-align: center; margin: 5px 0 0 0; font-size: 11px;">GitHub Page</p>
+    </div>
+
+    <!-- Bouton Back to Top -->
+    <button id="backToTop" class="back-to-top" title="Retour en haut">
+        <i class="fas fa-rocket"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="profile-photo-container">
+                <!-- REMPLACE "ma-photo.jpg" par le nom de ta vraie photo -->
+                <img src="ma-photo.jpg" 
+                     alt="Photo de Basma Khatmi" 
+                     class="profile-photo">
+            </div>
+            <h1 class="main-title">
+                <span class="title-line">AI & Machine Learning</span>
+                <span class="title-line subtitle">L'Avenir de l'Intelligence</span>
+            </h1>
+        </div>
+        <div class="header-decoration"></div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="#apropos"><i class="fas fa-user-astronaut"></i> À Propos</a></li>
+            <li><a href="#introduction"><i class="fas fa-home"></i> Introduction</a></li>
+            <li><a href="#domaines"><i class="fas fa-brain"></i> Domaines</a></li>
+            <li><a href="#technologies"><i class="fas fa-code"></i> Technologies</a></li>
+            <li><a href="#comparaison"><i class="fas fa-chart-bar"></i> Comparaison</a></li>
+            <li><a href="#futur"><i class="fas fa-rocket"></i> Futur</a></li>
+        </ul>
+    </nav>
+
+    <!-- Section À Propos de Moi - PREMIÈRE SECTION -->
+    <section id="apropos" class="content-section about-section">
+        <div class="section-header">
+            <h2><i class="fas fa-user-astronaut"></i> À Propos de Moi</h2>
+        </div>
+        <article class="about-content">
+            <div class="about-grid">
+                <!-- Colonne gauche: Photo & Info -->
+                <div class="about-card">
+                    <div class="about-photo-container">
+                        <!-- REMPLACE "ma-photo.jpg" par le nom de ta vraie photo -->
+                        <img src="ma-photo.jpg" 
+                             alt="Basma Khatmi" 
+                             class="about-photo">
+                        <div class="status-badge">
+                            <i class="fas fa-circle"></i> Étudiante passionnée
+                        </div>
+                    </div>
+                    <h3>Basma Khatmi</h3>
+                    <p class="role">Étudiante à l'ESI | Filière ISSIC | Passionnée d'IA</p>
+                </div>
+                
+                <!-- Colonne droite: Description -->
+                <div class="about-description">
+                    <p class="about-intro">
+                        🚀 Diplômée du Bac Sciences Mathématiques A, j'ai poursuivi mes études en classes 
+                        préparatoires MP pendant 2 ans. Actuellement étudiante à l'École Supérieure 
+                        d'Informatique (ESI) en filière ISSIC (Ingénierie des Systèmes d'Information et 
+                        de Communication), je suis passionnée par l'intelligence artificielle et ses 
+                        applications concrètes dans la résolution de problèmes réels.
+                    </p>
+                    
+                    <div class="interests">
+                        <h4><i class="fas fa-star"></i> Centres d'intérêt</h4>
+                        <div class="interest-tags">
+                            <span class="tag">Intelligence Artificielle</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Deep Learning</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Data Science</span>
+                            <span class="tag">Systèmes d'Information</span>
+                        </div>
+                    </div>
+                    
+                    <div class="goals">
+                        <h4><i class="fas fa-target"></i> Objectifs</h4>
+                        <ul class="goals-list">
+                            <li><i class="fas fa-check-circle"></i> Maîtriser les frameworks de ML (PyTorch, TensorFlow, Scikit-learn)</li>
+                            <li><i class="fas fa-check-circle"></i> Développer des solutions IA innovantes en systèmes d'information</li>
+                            <li><i class="fas fa-check-circle"></i> Contribuer à l'avancement de l'IA éthique et responsable</li>
+                            <li><i class="fas fa-check-circle"></i> Appliquer l'IA aux défis du monde réel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Section Introduction -->
+        <section id="introduction" class="content-section intro-section">
+            <div class="section-header">
+                <h2><i class="fas fa-lightbulb"></i> Introduction à l'IA</h2>
+            </div>
+            <article class="intro-content">
+                <p class="lead-text">
+                    L'<strong>Intelligence Artificielle</strong> représente l'une des révolutions technologiques les plus importantes de notre époque. 
+                    De la reconnaissance d'images à la génération de texte, l'IA transforme radicalement notre façon d'interagir avec la technologie.
+                </p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-microchip feature-icon"></i>
+                        <h3>Deep Learning</h3>
+                        <p>Réseaux de neurones profonds capables d'apprendre des patterns complexes</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-language feature-icon"></i>
+                        <h3>NLP</h3>
+                        <p>Traitement du langage naturel pour comprendre et générer du texte</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-eye feature-icon"></i>
+                        <h3>Computer Vision</h3>
+                        <p>Analyse et compréhension d'images et de vidéos</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section Domaines -->
+        <section id="domaines" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-brain"></i> Domaines d'Application</h2>
+            </div>
+            <article class="domains-content">
+                <div class="domain-item">
+                    <div class="domain-number">01</div>
+                    <div class="domain-info">
+                        <h3>Santé & Médecine</h3>
+                        <p>Diagnostic médical assisté par IA, découverte de médicaments, analyse d'imagerie médicale</p>
+                    </div>
+                </div>
+                <div class="domain-item">
+                    <div class="domain-number">02</div>
+                    <div class="domain-info">
+                        <h3>Automobile</h3>
+                        <p>Véhicules autonomes, systèmes d'assistance à la conduite, optimisation du trafic</p>
+                    </div>
+                </div>
+                <div class="domain-item">
+                    <div class="domain-number">03</div>
+                    <div class="domain-info">
+                        <h3>Finance</h3>
+                        <p>Trading algorithmique, détection de fraude, analyse de risques, conseillers robotiques</p>
+                    </div>
+                </div>
+                <div class="domain-item">
+                    <div class="domain-number">04</div>
+                    <div class="domain-info">
+                        <h3>Entertainment</h3>
+                        <p>Recommandations personnalisées, génération de contenu, jeux vidéo intelligents</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section Technologies -->
+        <section id="technologies" class="content-section tech-section">
+            <div class="section-header">
+                <h2><i class="fas fa-code"></i> Technologies & Frameworks</h2>
+            </div>
+            <article>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-logo">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Python</h3>
+                        <p>Langage de référence pour l'IA et le ML</p>
+                        <div class="tech-bar">
+                            <div class="tech-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-logo">🔥</div>
+                        <h3>PyTorch</h3>
+                        <p>Framework de deep learning flexible</p>
+                        <div class="tech-bar">
+                            <div class="tech-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-logo">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>TensorFlow</h3>
+                        <p>Plateforme complète de ML</p>
+                        <div class="tech-bar">
+                            <div class="tech-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-logo">📊</div>
+                        <h3>Scikit-learn</h3>
+                        <p>ML traditionnel et preprocessing</p>
+                        <div class="tech-bar">
+                            <div class="tech-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section Tableau Comparatif -->
+        <section id="comparaison" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> Comparaison des Modèles d'IA</h2>
+            </div>
+            <article>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Modèle</th>
+                                <th>Type</th>
+                                <th>Paramètres</th>
+                                <th>Performance</th>
+                                <th>Cas d'usage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>GPT-4</strong></td>
+                                <td>Transformer</td>
+                                <td>~1.76T</td>
+                                <td><span class="badge badge-high">Excellent</span></td>
+                                <td>Génération de texte, code, analyse</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Claude 3</strong></td>
+                                <td>Constitutional AI</td>
+                                <td>Confidentiel</td>
+                                <td><span class="badge badge-high">Excellent</span></td>
+                                <td>Dialogue, raisonnement, sécurité</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DALL-E 3</strong></td>
+                                <td>Diffusion</td>
+                                <td>~3B</td>
+                                <td><span class="badge badge-medium">Très bon</span></td>
+                                <td>Génération d'images</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LLaMA 2</strong></td>
+                                <td>Transformer</td>
+                                <td>7B-70B</td>
+                                <td><span class="badge badge-medium">Très bon</span></td>
+                                <td>Open source, fine-tuning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BERT</strong></td>
+                                <td>Bidirectionnel</td>
+                                <td>110M-340M</td>
+                                <td><span class="badge badge-good">Bon</span></td>
+                                <td>Classification, NER</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section Futur -->
+        <section id="futur" class="content-section future-section">
+            <div class="section-header">
+                <h2><i class="fas fa-rocket"></i> Le Futur de l'IA</h2>
+            </div>
+            <article>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024-2025</div>
+                        <div class="timeline-content">
+                            <h3>AGI en développement</h3>
+                            <p>Progrès vers l'Intelligence Artificielle Générale avec des modèles multimodaux de plus en plus performants</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2026-2028</div>
+                        <div class="timeline-content">
+                            <h3>IA quantique</h3>
+                            <p>Intégration du calcul quantique pour résoudre des problèmes complexes impossibles aujourd'hui</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2030+</div>
+                        <div class="timeline-content">
+                            <h3>IA consciente?</h3>
+                            <p>Questions éthiques et philosophiques sur la conscience artificielle et ses implications</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <aside class="ethics-box">
+                    <h3><i class="fas fa-balance-scale"></i> Considérations Éthiques</h3>
+                    <p>L'IA soulève des questions importantes sur la vie privée, les biais algorithmiques, 
+                    l'impact sur l'emploi et la responsabilité. Il est crucial de développer ces technologies 
+                    de manière responsable et inclusive.</p>
+                </aside>
+            </article>
+        </section>
+
+        <!-- Bouton Email -->
+        <section class="contact-section">
+            <a href="mailto:basma.khatmi@esi.dz" class="email-button">
+                <i class="fas fa-envelope"></i>
+                Me Contacter par Email
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p class="copyright">© 2025 Basma Khatmi - Tous droits réservés</p>
+            <div class="footer-links">
+                <a href="https://github.com/basma-khatmi" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/basma-khatmi" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <pre class="ascii-art">
+ ____                             _  ___   _           _               _ 
+| __ )  __ _ ___ _ __ ___   __ _| |/ / \ | |__   __ _| |_ _ __ ___  (_)
+|  _ \ / _` / __| '_ ` _ \ / _` | ' /|  \| '_ \ / _` | __| '_ ` _ \ | |
+| |_) | (_| \__ \ | | | | | (_| | . \| |\  | | | | (_| | |_| | | | || |
+|____/ \__,_|___/_| |_| |_|\__,_|_|\_\_| \_|_| |_|\__,_|\__|_| |_| |_|_|
+        </pre>
+        <p class="footer-quote">"L'intelligence artificielle est la nouvelle électricité" - Andrew Ng</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
